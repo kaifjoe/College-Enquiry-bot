@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="dashboard-grid">
+    <div class="panel intro-panel">
+        <p class="eyebrow">Admin Panel</p>
+        <h2>Maintain the chatbot knowledge base</h2>
+        <p>Update FAQs, monitor usage, and keep answers current for students.</p>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card"><span>Users</span><strong>{{ counts.users }}</strong></div>
+        <div class="stat-card"><span>FAQs</span><strong>{{ counts.faqs }}</strong></div>
+        <div class="stat-card"><span>Chats</span><strong>{{ counts.history }}</strong></div>
+    </div>
+    <div class="admin-links panel">
+        <a href="{{ request.url_for('admin_faqs_page') }}" class="primary-btn">Manage FAQs</a>
+        <a href="{{ request.url_for('admin_history') }}" class="secondary-btn">View Chat History</a>
+    </div>
+</section>
+{% endblock %}

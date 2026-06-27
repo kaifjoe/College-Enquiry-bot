@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or 'College Enquiry System' }}</title>
+    <link rel="stylesheet" href="{{ request.url_for('static', path='css/style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">College Enquiry System</p>
+                <h1>AI Chatbot for college support</h1>
+            </div>
+            {% if request.session.get('user_id') %}
+            <nav class="topnav">
+                <span class="user-chip">{{ current_user.full_name if current_user else request.session.get('full_name') }} · {{ request.session.get('role') }}</span>
+                <a href="{{ request.url_for('chat') }}">Chat</a>
+                <a href="{{ request.url_for('history') }}">History</a>
+                {% if request.session.get('role') == 'admin' %}
+                <a href="{{ request.url_for('admin_dashboard') }}">Admin</a>
+                <a href="{{ request.url_for('admin_faqs_page') }}">FAQs</a>
+                <a href="{{ request.url_for('admin_history') }}">All History</a>
+                {% endif %}
+                <a class="ghost-link" href="{{ request.url_for('logout') }}">Logout</a>
+            </nav>
+            {% endif %}
+        </header>
+
+        {% if messages %}
+            <section class="flash-stack">
+                {% for item in messages %}
+                <div class="flash flash-{{ item.category }}">{{ item.message }}</div>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        <main class="content-grid">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script src="{{ request.url_for('static', path='js/chat.js') }}"></script>
+</body>
+</html>

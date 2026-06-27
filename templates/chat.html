@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="chat-layout">
+    <div class="panel chat-panel">
+        <div class="panel-head">
+            <div>
+                <p class="eyebrow">Live Chat</p>
+                <h2>Ask the college assistant</h2>
+            </div>
+            <span class="status-pill">Online</span>
+        </div>
+        <div id="chatWindow" class="chat-window">
+            <div class="message bot">
+                <strong>Assistant</strong>
+                <p>Hello {{ current_user.full_name if current_user else request.session.get('full_name') }}, ask me anything about admissions, fees, courses, or timings.</p>
+            </div>
+            {% for item in history|reverse %}
+                <div class="message user">
+                    <strong>You</strong>
+                    <p>{{ item.question }}</p>
+                </div>
+                <div class="message bot">
+                    <strong>Assistant</strong>
+                    <p>{{ item.answer }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" name="question" placeholder="Type your question here..." autocomplete="off" required>
+            <button type="submit" class="primary-btn">Send</button>
+        </form>
+    </div>
+
+    <aside class="panel side-panel">
+        <p class="eyebrow">Suggested Topics</p>
+        <h3>Start with common questions</h3>
+        <div class="topic-list">
+            {% for faq in faqs %}
+            <button class="topic-chip" type="button" data-question="{{ faq.question }}">{{ faq.question }}</button>
+            {% endfor %}
+        </div>
+        <div class="note-box">
+            <p>Answers are matched against the FAQ database first. If the bot does not find a good match, it gives a safe fallback response.</p>
+        </div>
+    </aside>
+</section>
+{% endblock %}

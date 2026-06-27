@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-card auth-card">
+    <div class="hero-copy">
+        <p class="eyebrow">Student Access</p>
+        <h2>Instant answers for admissions, fees, courses, and timings.</h2>
+        <p>
+            Log in to ask questions, view your conversation history, and get guided answers without waiting for staff.
+        </p>
+        <ul class="feature-list">
+            <li>Rule-based answers from the college Q&A database</li>
+            <li>Admin panel for keeping FAQs updated</li>
+            <li>Conversation history stored for follow-up</li>
+        </ul>
+    </div>
+    <form class="panel auth-form" method="post">
+        <h3>Sign in</h3>
+        <label>
+            Username
+            <input type="text" name="username" placeholder="admin or student1" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" placeholder="••••••••" required>
+        </label>
+        <button type="submit" class="primary-btn">Login</button>
+        <p class="hint">Seeded accounts: admin / admin123 and student1 / student123</p>
+    </form>
+</section>
+{% endblock %}

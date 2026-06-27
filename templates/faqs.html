@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel faq-panel">
+    <div class="panel-head">
+        <div>
+            <p class="eyebrow">FAQ Manager</p>
+            <h2>{{ 'Edit FAQ' if edit_item else 'Add a new FAQ' }}</h2>
+        </div>
+    </div>
+
+    <form class="faq-form" method="post">
+        <input type="hidden" name="faq_id" value="{{ edit_item.id if edit_item else '' }}">
+        <label>
+            Question
+            <input type="text" name="question" value="{{ edit_item.question if edit_item else '' }}" required>
+        </label>
+        <label>
+            Answer
+            <textarea name="answer" rows="5" required>{{ edit_item.answer if edit_item else '' }}</textarea>
+        </label>
+        <div class="two-col">
+            <label>
+                Category
+                <input type="text" name="category" value="{{ edit_item.category if edit_item else 'General' }}" required>
+            </label>
+            <label>
+                Keywords
+                <input type="text" name="keywords" value="{{ edit_item.keywords if edit_item and edit_item.keywords else '' }}" placeholder="fees, admission, timings">
+            </label>
+        </div>
+        <div class="button-row">
+            <button type="submit" name="action" value="{{ 'update' if edit_item else 'add' }}" class="primary-btn">{{ 'Update FAQ' if edit_item else 'Add FAQ' }}</button>
+            {% if edit_item %}
+            <a class="secondary-btn" href="{{ request.url_for('admin_faqs_page') }}">Cancel</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+
+<section class="panel table-panel">
+    <h3>Existing FAQs</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Question</th>
+                    <th>Category</th>
+                    <th>Keywords</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for faq in faqs %}
+                <tr>
+                    <td>{{ faq.question }}</td>
+                    <td>{{ faq.category }}</td>
+                    <td>{{ faq.keywords or '-' }}</td>
+                    <td class="action-cell">
+                        <a class="secondary-btn" href="{{ request.url_for('admin_faqs_page') }}?edit_id={{ faq.id }}">Edit</a>
+                        <form method="post" class="inline-form" onsubmit="return confirm('Delete this FAQ?');">
+                            <input type="hidden" name="faq_id" value="{{ faq.id }}">
+                            <button type="submit" name="action" value="delete" class="danger-btn">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
